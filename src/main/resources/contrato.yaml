@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: API de Gestión de Libros
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8091/api/v1
+    description: Servidor Local
+
+paths:
+  # RUTA 1: Para la lista general y creación
+  /libros:
+    post:
+      summary: Crear un nuevo libro
+      tags: [Libros]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LibroRequest'
+      responses:
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibroResponse'
+
+  # RUTA 2: Para un libro específico
+  /libros/{id}:
+    get:
+      summary: Obtener un libro por ID
+      tags: [Libros]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Éxito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibroResponse'
+    put:
+      summary: Actualizar un libro por id
+      tags: [ Libros ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LibroRequest'
+      responses:
+        '200':
+          description: Libro actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibroResponse'
+    delete:
+      summary: Eliminar libro por ID
+      tags: [ Libros ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204': # El codigo 204 significa "No Content"(Exito, pero no hay nada que devolver)
+          description: Libro eliminado
+        '404':
+          description: El libro no existe
+
+components:
+  schemas:
+    LibroRequest: # Lo que el cliente ENVÍA (POST)
+      type: object
+      properties:
+        titulo:
+          type: string
+        autor:
+          type: string
+
+    LibroResponse: # Lo que el servidor DEVUELVE (GET y POST)
+      type: object
+      properties:
+        id:
+          type: integer
+        titulo:
+          type: string
+        autor:
+          type: string
+
+
+
+
